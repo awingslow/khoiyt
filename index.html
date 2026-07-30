@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Muhammad Ridwan Nurzaman</title>
+    <style>
+        /* Reset & Base - Military Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            background: #2d2d2d;
+            color: #d4c9a8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.4s ease;
+            position: relative;
+        }
+
+        /* Military Camouflage Pattern Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(60, 80, 40, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(40, 60, 30, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(80, 60, 40, 0.2) 0%, transparent 70%),
+                repeating-linear-gradient(45deg, 
+                    rgba(70, 90, 50, 0.05) 0px, 
+                    rgba(70, 90, 50, 0.05) 20px,
+                    rgba(50, 70, 40, 0.05) 20px,
+                    rgba(50, 70, 40, 0.05) 40px
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Elegant Container - Military Style */
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(30, 35, 25, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 12px;
+            padding: 45px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
+                        inset 0 1px 0 rgba(100, 120, 80, 0.2),
+                        0 0 0 2px rgba(80, 100, 60, 0.3);
+            border: 1px solid rgba(100, 120, 80, 0.2);
+            transition: 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Military Corner Accents */
+        .container::before,
+        .container::after {
+            content: '◆';
+            position: absolute;
+            color: rgba(100, 130, 80, 0.3);
+            font-size: 14px;
+        }
+        .container::before {
+            top: 15px;
+            right: 20px;
+        }
+        .container::after {
+            bottom: 15px;
+            left: 20px;
+        }
+
+        /* Profile Section */
+        .profile {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 35px;
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(100, 130, 80, 0.2);
+            position: relative;
+        }
+
+        .profile::after {
+            content: '⚔️';
+            position: absolute;
+            bottom: -12px;
+            right: 0;
+            font-size: 20px;
+            opacity: 0.3;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 3px solid rgba(100, 130, 80, 0.4);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(80, 120, 60, 0.2),
+                        inset 0 0 20px rgba(80, 120, 60, 0.1);
+            transition: 0.3s;
+            background: #1a1a1a;
+            position: relative;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(100, 130, 80, 0.3);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.1) saturate(0.8);
+        }
+
+        .avatar:hover {
+            transform: scale(1.03) rotate(-2deg);
+            border-color: rgba(120, 160, 100, 0.6);
+            box-shadow: 0 0 50px rgba(80, 120, 60, 0.3);
+        }
+
+        .profile-info h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b8c8a8;
+            text-shadow: 0 0 20px rgba(100, 130, 80, 0.2);
+            font-family: 'Courier New', monospace;
+        }
+
+        .profile-info .badge {
+            display: inline-block;
+            background: rgba(60, 80, 50, 0.3);
+            padding: 5px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            border: 1px solid rgba(100, 130, 80, 0.2);
+            color: #a8b898;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .badge::before {
+            content: '▶ ';
+            color: #8aaa7a;
+        }
+
+        .profile-info p {
+            margin-top: 14px;
+            font-size: 16px;
+            opacity: 0.85;
+            line-height: 1.8;
+            color: #b8b8a8;
+            max-width: 550px;
+            font-family: 'Courier New', monospace;
+            border-left: 2px solid rgba(100, 130, 80, 0.2);
+            padding-left: 15px;
+        }
+
+        /* Section Titles - Military */
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 35px 0 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #b8c8a8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .section-title span {
+            background: rgba(60, 80, 50, 0.2);
+            padding: 0 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 400;
+            color: #8aaa7a;
+            border: 1px solid rgba(100, 130, 80, 0.1);
+            letter-spacing: 1px;
+        }
+
+        .section-title::before {
+            content: '▸';
+            color: #8aaa7a;
+            margin-right: 5px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(100, 130, 80, 0.3), transparent);
+            margin-left: 8px;
+        }
+
+        /* Skills with Progress Bar - Military */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #b8b8a8;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .skill-name::before {
+            content: '⚡ ';
+            color: #8aaa7a;
+            font-size: 12px;
+        }
+
+        .skill-percentage {
+            font-size: 14px;
+            font-weight: 600;
+            color: #8aaa7a;
+            min-width: 45px;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(40, 50, 35, 0.8);
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 130, 80, 0.15);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #4a6a3a, #7aaa5a, #4a6a3a);
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(80, 160, 60, 0.2);
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(200, 255, 150, 0.2), transparent);
+            animation: shimmerBar 2s infinite;
+        }
+
+        @keyframes shimmerBar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Projects - Military Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 6px;
+        }
+
+        .project-card {
+            background: rgba(30, 40, 30, 0.5);
+            border-radius: 8px;
+            padding: 22px 22px 24px;
+            border: 1px solid rgba(100, 130, 80, 0.1);
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4a6a3a, #7aaa5a, #4a6a3a);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .project-card::after {
+            content: '▣';
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            color: rgba(100, 130, 80, 0.1);
+            font-size: 20px;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            background: rgba(40, 55, 40, 0.6);
+            border-color: rgba(100, 130, 80, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #c8d8b8;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .project-card h4::before {
+            content: '□ ';
+            color: #8aaa7a;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.6;
+            color: #a8b8a0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .project-card .tech {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 11px;
+            background: rgba(60, 80, 50, 0.2);
+            padding: 4px 18px;
+            border-radius: 4px;
+            border: 1px solid rgba(100, 130, 80, 0.1);
+            color: #8aaa7a;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .project-card .tech::before {
+            content: '◈ ';
+        }
+
+        /* Contact Section - Military */
+        .contact-section {
+            margin-top: 38px;
+            padding-top: 28px;
+            border-top: 2px solid rgba(100, 130, 80, 0.15);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '◈ ◈ ◈';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d2d2d;
+            padding: 0 15px;
+            color: rgba(100, 130, 80, 0.2);
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 35px;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .social-links a {
+            color: #b8b8a8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+
+        .social-links a::before {
+            content: '◈ ';
+            color: #8aaa7a;
+            font-size: 12px;
+        }
+
+        .social-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7aaa5a, #4a6a3a);
+            transition: 0.4s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: #c8d8b8;
+        }
+
+        .social-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links .icon {
+            font-size: 22px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover .icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* Theme Toggle - Military */
+        .theme-toggle {
+            margin-top: 12px;
+            background: rgba(60, 80, 50, 0.2);
+            border: 1px solid rgba(100, 130, 80, 0.2);
+            color: #b8c8a8;
+            padding: 10px 28px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.35s;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(60, 80, 50, 0.4);
+            border-color: rgba(100, 130, 80, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(60, 100, 40, 0.2);
+        }
+
+        .theme-toggle::before {
+            content: '▶ ';
+        }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 32px;
+            font-size: 12px;
+            opacity: 0.3;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #8aaa7a;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ====== LIGHT MODE (Military Light) ====== */
+        body.light-mode {
+            background: #c8c8b8;
+            color: #2a2a2a;
+        }
+
+        body.light-mode::before {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(120, 150, 100, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(100, 130, 80, 0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, 
+                    rgba(100, 130, 80, 0.05) 0px, 
+                    rgba(100, 130, 80, 0.05) 20px,
+                    rgba(80, 110, 70, 0.05) 20px,
+                    rgba(80, 110, 70, 0.05) 40px
+                );
+        }
+
+        body.light-mode .container {
+            background: rgba(220, 215, 200, 0.92);
+            border: 1px solid rgba(100, 130, 80, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .profile-info h1 {
+            color: #3a4a3a;
+            text-shadow: none;
+        }
+
+        body.light-mode .profile-info p {
+            color: #4a4a3a;
+            border-left-color: rgba(100, 130, 80, 0.3);
+        }
+
+        body.light-mode .badge {
+            background: rgba(100, 130, 80, 0.1);
+            color: #4a5a3a;
+            border-color: rgba(100, 130, 80, 0.2);
+        }
+
+        body.light-mode .skill-name {
+            color: #3a4a3a;
+        }
+
+        body.light-mode .skill-percentage {
+            color: #5a7a4a;
+        }
+
+        body.light-mode .progress-bar {
+            background: rgba(180, 180, 170, 0.5);
+            border-color: rgba(100, 130, 80, 0.2);
+        }
+
+        body.light-mode .project-card {
+            background: rgba(200, 200, 190, 0.5);
+            border-color: rgba(100, 130, 80, 0.1);
+        }
+
+        body.light-mode .project-card:hover {
+            background: rgba(190, 200, 185, 0.7);
+            border-color: rgba(100, 130, 80, 0.3);
+        }
+
+        body.light-mode .project-card h4 {
+            color: #3a4a3a;
+        }
+
+        body.light-mode .project-card p {
+            color: #4a5a4a;
+        }
+
+        body.light-mode .social-links a {
+            color: #3a4a3a;
+        }
+
+        body.light-mode .social-links a:hover {
+            color: #5a7a4a;
+        }
+
+        body.light-mode .section-title {
+            color: #3a4a3a;
+        }
+
+        body.light-mode .section-title span {
+            color: #5a7a4a;
+            border-color: rgba(100, 130, 80, 0.2);
+            background: rgba(100, 130, 80, 0.05);
+        }
+
+        body.light-mode .theme-toggle {
+            color: #3a4a3a;
+            background: rgba(100, 130, 80, 0.1);
+            border-color: rgba(100, 130, 80, 0.2);
+        }
+
+        body.light-mode .theme-toggle:hover {
+            background: rgba(100, 130, 80, 0.2);
+        }
+
+        body.light-mode .footer-note {
+            color: #5a7a4a;
+        }
+
+        body.light-mode .contact-section::before {
+            background: #c8c8b8;
+        }
+
+        body.light-mode .container::before,
+        body.light-mode .container::after {
+            color: rgba(100, 130, 80, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .container {
+                padding: 28px 20px;
+                border-radius: 8px;
+            }
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                gap: 18px;
+            }
+            .profile-info h1 {
+                font-size: 27px;
+            }
+            .profile-info p {
+                max-width: 100%;
+                border-left: none;
+                padding-left: 0;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .social-links {
+                justify-content: center;
+                gap: 15px 25px;
+            }
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            .section-title {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 20px 14px;
+            }
+            .social-links a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="appContainer">
+        <!-- Profile -->
+        <div class="profile">
+            <div class="avatar" id="avatarDisplay">
+                <img src="WhatsApp Image 2026-07-30 at 11.06.51.jpeg" alt="abdul khoir" />
+            </div>
+            <div class="profile-info">
+                <h1 id="studentName">abdul khoir</h1>
+                <div class="badge">RPL · SMKs IT Al Ma'mun</div>
+                <p id="aboutText">
+                    Siswa jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki
+                    ketertarikan dalam pengembangan web, desain UI/UX, dan
+                    eksplorasi teknologi kreatif. Berkomitmen untuk terus belajar
+                    dan membangun solusi digital yang bermanfaat.
+                </p>
+                <button class="theme-toggle" id="themeToggle">🌓 Mode Terang</button>
+            </div>
+        </div>
+
+        <!-- Skills with Progress Bar -->
+        <div class="section-title">
+            Keahlian <span>skills</span>
+        </div>
+        <div class="skills-grid" id="skillsContainer">
+            <!-- JS -->
+        </div>
+
+        <!-- Projects -->
+        <div class="section-title">
+            Proyek <span>projects</span>
+        </div>
+        <div class="projects-grid" id="projectsContainer">
+            <!-- JS -->
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-section">
+            <div class="section-title" style="margin-top:0;">
+                Sosial Media
+            </div>
+            <div class="social-links" id="socialContainer">
+                <!-- JS -->
+            </div>
+        </div>
+
+        <div class="footer-note">
+            ✦ deploy with GitHub Pages · portfolio pribadi ✦
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ===== DATA PORTFOLIO =====
+            var studentData = {
+                name: "abdul khoir",
+                about: "Siswa jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan dalam pengembangan web, desain UI/UX, dan eksplorasi teknologi kreatif. Berkomitmen untuk terus belajar dan membangun solusi digital yang bermanfaat.",
+                skills: [
+                    { name: "PHP", percentage: 75 },
+                    { name: "HTML", percentage: 70 },
+                    { name: "CSS", percentage: 65 },
+                    { name: "MySQL", percentage: 65 },
+                    { name: "Git", percentage: 60 },
+                    { name: "JavaScript", percentage: 45 }
+                ],
+                projects: [
+                    { title: "Aplikasi Kasir Online", desc: "Sistem manajemen penjualan dengan fitur laporan dan cetak struk.", tech: "PHP · MySQL · Bootstrap" },
+                    { title: "Portfolio Website", desc: "Landing page personal dengan animasi halus dan mode gelap/terang.", tech: "HTML · CSS · JavaScript" },
+                    { title: "Sistem Informasi Sekolah", desc: "CRUD data siswa, guru, dan jadwal pelajaran berbasis web.", tech: "PHP · MySQL · Bootstrap" },
+                    { title: "Kalkulator Cerdas", desc: "Kalkulator interaktif dengan riwayat perhitungan dan shortcut keyboard.", tech: "JavaScript · CSS Grid" }
+                ],
+                social: [
+                    { label: "GitHub", url: "https://github.com/awingslow", icon: "🐙" },
+                    { label: "Instagram", url: "https://instagram.com/khoir.65", icon: "📸" },
+                    { label: "TikTok", url: "https://tiktok.com/@wirr045", icon: "🎵" }
+                ]
+            };
+
+            // ===== RENDER SKILLS WITH PROGRESS BAR =====
+            function renderSkills() {
+                var container = document.getElementById('skillsContainer');
+                var html = '';
+                for (var i = 0; i < studentData.skills.length; i++) {
+                    var skill = studentData.skills[i];
+                    html += '<div class="skill-item">' +
+                        '<div class="skill-header">' +
+                        '<span class="skill-name">' + skill.name + '</span>' +
+                        '<span class="skill-percentage">' + skill.percentage + '%</span>' +
+                        '</div>' +
+                        '<div class="progress-bar">' +
+                        '<div class="progress-fill" data-percentage="' + skill.percentage + '"></div>' +
+                        '</div>' +
+                        '</div>';
+                }
+                container.innerHTML = html;
+
+                setTimeout(function() {
+                    var bars = document.querySelectorAll('.progress-fill');
+                    for (var i = 0; i < bars.length; i++) {
+                        var percentage = bars[i].getAttribute('data-percentage');
+                        bars[i].style.width = percentage + '%';
+                    }
+                }, 300);
+            }
+
+            // ===== RENDER PROJECTS =====
+            function renderProjects() {
+                var container = document.getElementById('projectsContainer');
+                var html = '';
+                for (var i = 0; i < studentData.projects.length; i++) {
+                    var proj = studentData.projects[i];
+                    html += '<div class="project-card">' +
+                        '<h4>' + proj.title + '</h4>' +
+                        '<p>' + proj.desc + '</p>' +
+                        '<span class="tech">' + proj.tech + '</span>' +
+                        '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            // ===== RENDER SOCIAL =====
+            function renderSocial() {
+                var container = document.getElementById('socialContainer');
+                var html = '';
+                for (var i = 0; i < studentData.social.length; i++) {
+                    var s = studentData.social[i];
+                    html += '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer">' +
+                        '<span class="icon">' + s.icon + '</span> ' + s.label +
+                        '</a>';
+                }
+                container.innerHTML = html;
+            }
+
+            // ===== RENDER PROFILE =====
+            function renderProfile() {
+                document.getElementById('studentName').textContent = studentData.name;
+                document.getElementById('aboutText').textContent = studentData.about;
+            }
+
+            // ===== THEME TOGGLE =====
+            function initThemeToggle() {
+                var btn = document.getElementById('themeToggle');
+                var body = document.body;
+
+                var savedTheme = localStorage.getItem('portfolioTheme');
+                if (savedTheme === 'light') {
+                    body.classList.add('light-mode');
+                    btn.textContent = '🌙 Mode Gelap';
+                } else {
+                    body.classList.remove('light-mode');
+                    btn.textContent = '🌓 Mode Terang';
+                }
+
+                btn.addEventListener('click', function() {
+                    body.classList.toggle('light-mode');
+                    var isLight = body.classList.contains('light-mode');
+                    localStorage.setItem('portfolioTheme', isLight ? 'light' : 'dark');
+                    btn.textContent = isLight ? '🌙 Mode Gelap' : '🌓 Mode Terang';
+                });
+            }
+
+            // ===== INIT =====
+            function init() {
+                renderProfile();
+                renderSkills();
+                renderProjects();
+                renderSocial();
+                initThemeToggle();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
